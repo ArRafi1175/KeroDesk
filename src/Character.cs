@@ -65,7 +65,7 @@ namespace KeroDesk
 
         public bool IsActive(double now)
         {
-            return Motion == "Picked up" || (Motion != "Idle" && now - MotionStart < Duration(Motion));
+            return Motion == "Picked up" || (Motion == "Watch along" && WatchSustained) || (Motion != "Idle" && now - MotionStart < Duration(Motion));
         }
 
         public void RenderFrame()
@@ -190,6 +190,18 @@ namespace KeroDesk
             if (scale <= 0) return;
             double t = Math.Max(0, Time - MotionStart);
             string motion = !Still && IsActive(Time) ? Motion : "Idle";
+            double watchMix = 0;
+            if (motion == "Watch along")
+            {
+                double turnAge = WatchSustained ? t : Math.Min(t, Math.Max(0, Duration(motion) - t));
+                double turn = Ease(turnAge / .34);
+                watchMix = Ease((turnAge - .34) / .08);
+                PaintWatchPose(dc, scale, t, turnAge, watchMix);
+                if (watchMix >= .999) return;
+                dc.PushOpacity(1 - watchMix);
+                dc.PushTransform(new ScaleTransform(1 - .57 * turn, 1 - .26 * turn,
+                    ActualWidth / 2, ActualHeight));
+            }
             double breath = Still ? 0 : Math.Sin(Time * 2.15);
             double envelope = Math.Min(1, t * 5) * Math.Min(1, Math.Max(0, Duration(motion) - t) * 5);
             double lift = 0, tilt = 0, headTilt = breath * .72, squash = 1 + .003 * breath;
@@ -227,12 +239,6 @@ namespace KeroDesk
                         leftLeg = 13 * Math.Sin(t * 8) * (1 - climb) * sceneIn;
                         rightLeg = -leftLeg;
                     }
-                    break;
-                case "Watch along":
-                    headTilt = -3.2 * envelope + Math.Sin(t * 1.3) * 1.4;
-                    squash -= .055 * envelope;
-                    leftLeg = 11 * envelope; rightLeg = -leftLeg;
-                    leftArm = -12 * envelope; rightArm = 12 * envelope;
                     break;
                 case "Listening":
                     headTilt = Math.Sin(t * 4.4) * 5 * envelope;
@@ -396,6 +402,7 @@ namespace KeroDesk
             dc.Pop();
             dc.Pop();
             if (motion == "Frog hop") dc.Pop();
+            if (motion == "Watch along") { dc.Pop(); dc.Pop(); }
         }
 
         void PaintPart(DrawingContext dc, Geometry mask, double angle, double x, double y)

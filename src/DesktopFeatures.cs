@@ -345,7 +345,6 @@ namespace KeroDesk
                     fullscreenHidOverlay = false;
                     if (!focusHidOverlay) overlay.Show();
                 }
-                ObserveMediaWindow();
                 if (actor.Outfit != ActiveOutfit()) ApplySettings();
                 if (profile.SystemAwareness && !IsQuiet(now.ToLocalTime()) && (now - lastBatteryNotice).TotalMinutes >= 20)
                 {

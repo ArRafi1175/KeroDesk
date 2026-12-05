@@ -167,12 +167,6 @@ namespace KeroDesk
                     dc.DrawLine(WaterMark, sparkle - new Vector(0, 15), sparkle + new Vector(0, 15));
                 }
             }
-            else if (motion == "Watch along")
-            {
-                dc.DrawGeometry(ToyRed, Outline, Shape("M391,929 L624,929 595,1131 432,1131 Z"));
-                dc.DrawRoundedRectangle(Paper, Fine, new Rect(404, 914, 205, 49), 14, 14);
-                for (int kernel = 0; kernel < 7; kernel++) dc.DrawEllipse(ToyGold, Fine, new Point(429 + 25 * kernel, 914 - 15 * (kernel % 2)), 16, 14);
-            }
             else if (motion == "Listening")
             {
                 dc.DrawGeometry(null, Rung, Shape("M251,340 C283,64 746,67 777,342"));

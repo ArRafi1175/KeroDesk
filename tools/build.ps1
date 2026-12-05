@@ -15,5 +15,5 @@ if ($WithCamera) {
     if (!(Test-Path builds/camera/runtime.zip)) { throw 'Run tools/build-camera.ps1 first.' }
     $camera = @('/resource:builds/camera/runtime.zip,KeroDesk.Camera.zip', '/resource:builds/camera/THIRD-PARTY-NOTICES.zip,KeroDesk.Licenses.zip')
 }
-& (Join-Path $framework 'csc.exe') /nologo /target:winexe /platform:x64 /optimize+ "/out:$Output" /win32manifest:src/KeroDesk.manifest /win32icon:assets/branding/pond.ico /resource:assets/characters/kero-cel.png,KeroDesk.Character.png /resource:assets/branding/pond.ico,KeroDesk.Icon.ico @references @sources @camera
+& (Join-Path $framework 'csc.exe') /nologo /target:winexe /platform:x64 /optimize+ "/out:$Output" /win32manifest:src/KeroDesk.manifest /win32icon:assets/branding/pond.ico /resource:assets/characters/kero-cel.png,KeroDesk.Character.png /resource:assets/characters/kero-watch-rear.png,KeroDesk.WatchRear.png /resource:assets/branding/pond.ico,KeroDesk.Icon.ico @references @sources @camera
 if ($LASTEXITCODE) { throw "Compilation failed ($LASTEXITCODE)." }

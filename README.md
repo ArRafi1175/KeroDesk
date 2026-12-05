@@ -1,4 +1,4 @@
-# KeroDesk 0.4.0
+﻿# KeroDesk 0.4.1
 
 A Windows desktop companion with an offline animated character, games, task reminders, a study timer, and optional integrations.
 
@@ -6,7 +6,7 @@ A Windows desktop companion with an offline animated character, games, task remi
 - Use **Play** for Rock Paper Scissors, or **Games** for the webcam or manual staring contest and other mini-games.
 - Use **Calendar** to import an iCal file or connect a read-only Google Calendar feed. **Chat** supports optional Ollama and local, user-approved memory.
 
-The standalone Windows x64 package includes the camera runtime and models. See [release notes](docs/release-0.4.0.md) for feature details and what remains open.
+The standalone Windows x64 package includes the camera runtime and models. See [release notes](docs/release-0.4.1.md) for feature details and what remains open.
 
 ## Build locally
 

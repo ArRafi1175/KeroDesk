@@ -132,7 +132,7 @@ namespace KeroDesk
                 case "About":
                     Heading("About KeroDesk");
                     Copy("A little frog. A little chaos. A lot of company.");
-                    Copy("Version 0.4.0. Tasks and settings stay on this PC. KeroDesk must be running to show reminders.");
+                    Copy("Version 0.4.1. Tasks and settings stay on this PC. KeroDesk must be running to show reminders.");
                     if (System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceInfo("KeroDesk.Licenses.zip") != null)
                         ActionButton("Save third-party notices", SaveNotices);
                     Copy("See the project documentation for build instructions and the verification report.");
@@ -441,12 +441,15 @@ namespace KeroDesk
             if (seconds - interaction >= 120 && actor.Expression == "Neutral") actor.Expression = "Sleepy";
             if (seconds - interaction >= 6 && actor.Expression == "Annoyed") actor.Expression = "Neutral";
             if (dragging && seconds - lastDragAt > .035) actor.DragLean *= .86;
+            ObserveMediaWindow(seconds);
             ObserveIdleScene(seconds, now);
             bool playing = actor.IsActive(seconds) || preview.IsActive(seconds) && activePage == "Animation";
             bool previewing = activePage == "Animation" && dashboard != null;
             bool visible = overlay.IsVisible || previewing;
             int interval = 165;
             if (!visible || actor.Still) interval = round != null && gameReadout != null ? 125 : 500;
+            else if (playing && actor.Motion == "Watch along" && actor.WatchSustained && !previewing)
+                interval = actor.WatchFrameInterval(seconds);
             else if (playing) interval = systemBusy ? 33 : 15;
             else if (!systemBusy && overlay.IsMouseOver) interval = 32;
             else if (systemBusy) interval = 250;

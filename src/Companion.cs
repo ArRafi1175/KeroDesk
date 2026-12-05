@@ -15,8 +15,8 @@ using Forms = System.Windows.Forms;
 [assembly: AssemblyTitle("KeroDesk")]
 [assembly: AssemblyProduct("KeroDesk")]
 [assembly: AssemblyCompany("KeroDesk")]
-[assembly: AssemblyVersion("0.4.0.0")]
-[assembly: AssemblyFileVersion("0.4.0.0")]
+[assembly: AssemblyVersion("0.4.1.0")]
+[assembly: AssemblyFileVersion("0.4.1.0")]
 
 namespace KeroDesk
 {
@@ -251,6 +251,7 @@ namespace KeroDesk
         void BeginDrag(object sender, MouseButtonEventArgs e)
         {
             if (e.ChangedButton != MouseButton.Left) return;
+            RememberMediaBeforeDrag();
             if (automaticScene) CancelAutomaticScene();
             down = overlay.PointToScreen(e.GetPosition(overlay));
             origin = new Point(overlay.Left, overlay.Top);
@@ -313,6 +314,7 @@ namespace KeroDesk
             actor.Motion = "Settle";
             actor.MotionStart = clock.Elapsed.TotalSeconds;
             SavePosition();
+            ResumeWatchingAfterDrag();
         }
 
         void Greet()
@@ -349,6 +351,7 @@ namespace KeroDesk
 
         void StartMotion(string motion)
         {
+            actor.WatchSustained = false;
             if (automaticScene) CancelAutomaticScene();
             if (!dragging)
             {
