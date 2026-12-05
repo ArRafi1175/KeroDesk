@@ -1,0 +1,5 @@
+﻿.venv/
+builds/
+release/
+*.tmp
+__pycache__/

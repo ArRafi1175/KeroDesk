@@ -1,0 +1,38 @@
+name: Build KeroDesk
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  standalone:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install build dependencies
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          .venv/Scripts/python.exe -m pip install -r camera/requirements.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Download pinned camera assets
+        shell: pwsh
+        run: ./tools/fetch-camera-inputs.ps1
+      - name: Package the standalone executable
+        shell: pwsh
+        run: |
+          ./tools/build-camera.ps1 -SkipChecks
+          ./tools/build.ps1 -WithCamera -Output release/ci/KeroDesk.exe
+          Copy-Item builds/camera/THIRD-PARTY-NOTICES.zip release/ci
+          $digest = (Get-FileHash release/ci/KeroDesk.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$digest  KeroDesk.exe" | Set-Content -Encoding ascii release/ci/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KeroDesk-windows-x64
+          path: release/ci
+          if-no-files-found: error

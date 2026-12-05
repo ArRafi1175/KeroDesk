@@ -1,0 +1,6 @@
+Construction to first WPF render: 322.5 ms
+Idle CPU, one logical core scale: 2.03%
+Idle working set: 170.1 MiB
+Idle sample duration: 10.00 seconds
+Dance animation WPF render callbacks: 60.9/s
+OS: Microsoft Windows NT 10.0.26300.0

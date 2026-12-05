@@ -1,0 +1,4 @@
+Result code: 2
+[ WARN:0@0.087] global cap.cpp:480 cv::VideoCapture::open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.175] global cap.cpp:480 cv::VideoCapture::open VIDEOIO(MSMF): backend is generally available but can't be used to capture by index
+ERROR No frame from this camera device.
