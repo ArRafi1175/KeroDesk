@@ -132,7 +132,7 @@ namespace KeroDesk
                 case "About":
                     Heading("About KeroDesk");
                     Copy("A little frog. A little chaos. A lot of company.");
-                    Copy("Version 0.4.1. Tasks and settings stay on this PC. KeroDesk must be running to show reminders.");
+                    Copy("Version 0.4.2. Tasks and settings stay on this PC. KeroDesk must be running to show reminders.");
                     if (System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceInfo("KeroDesk.Licenses.zip") != null)
                         ActionButton("Save third-party notices", SaveNotices);
                     Copy("See the project documentation for build instructions and the verification report.");

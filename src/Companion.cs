@@ -15,8 +15,8 @@ using Forms = System.Windows.Forms;
 [assembly: AssemblyTitle("KeroDesk")]
 [assembly: AssemblyProduct("KeroDesk")]
 [assembly: AssemblyCompany("KeroDesk")]
-[assembly: AssemblyVersion("0.4.1.0")]
-[assembly: AssemblyFileVersion("0.4.1.0")]
+[assembly: AssemblyVersion("0.4.2.0")]
+[assembly: AssemblyFileVersion("0.4.2.0")]
 
 namespace KeroDesk
 {

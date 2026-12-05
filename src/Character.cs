@@ -166,6 +166,7 @@ namespace KeroDesk
                 case "Ladder": return 12;
                 case "Listening": return 11;
                 case "Watch along": return 16;
+                case "Turn back": return .78;
                 case "Pond walk": return 8;
                 case "Frog hop": return 11;
                 case "Pond visitor": return 13;
@@ -191,12 +192,14 @@ namespace KeroDesk
             double t = Math.Max(0, Time - MotionStart);
             string motion = !Still && IsActive(Time) ? Motion : "Idle";
             double watchMix = 0;
-            if (motion == "Watch along")
+            bool watching = motion == "Watch along" || motion == "Turn back";
+            if (watching)
             {
-                double turnAge = WatchSustained ? t : Math.Min(t, Math.Max(0, Duration(motion) - t));
+                double turnAge = motion == "Turn back" ? Math.Max(0, WatchReturnAge - t) :
+                    WatchSustained ? t : Math.Min(t, Math.Max(0, Duration(motion) - t));
                 double turn = Ease(turnAge / .34);
                 watchMix = Ease((turnAge - .34) / .08);
-                PaintWatchPose(dc, scale, t, turnAge, watchMix);
+                PaintWatchPose(dc, scale, motion == "Turn back" ? 0 : t, turnAge, watchMix);
                 if (watchMix >= .999) return;
                 dc.PushOpacity(1 - watchMix);
                 dc.PushTransform(new ScaleTransform(1 - .57 * turn, 1 - .26 * turn,
@@ -402,7 +405,7 @@ namespace KeroDesk
             dc.Pop();
             dc.Pop();
             if (motion == "Frog hop") dc.Pop();
-            if (motion == "Watch along") { dc.Pop(); dc.Pop(); }
+            if (watching) { dc.Pop(); dc.Pop(); }
         }
 
         void PaintPart(DrawingContext dc, Geometry mask, double angle, double x, double y)

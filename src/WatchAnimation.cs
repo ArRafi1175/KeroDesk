@@ -16,6 +16,7 @@ namespace KeroDesk
         static readonly Geometry WatchReachEmpty = Exclude(WatchReach, WatchKernel);
 
         internal bool WatchSustained;
+        internal double WatchReturnAge;
         internal bool WatchFacingRight = true;
 
         static BitmapSource LoadWatchArtwork()
@@ -33,11 +34,18 @@ namespace KeroDesk
             }
         }
 
+        const double WatchBeatLength = 7.4;
+
         internal int WatchFrameInterval(double now)
         {
             double elapsed = Math.Max(0, now - MotionStart);
-            double beat = elapsed % 7.4;
-            return elapsed < .8 || (beat >= 1.8 && beat < 4.7) ? 30 : 110;
+            double beat = elapsed % WatchBeatLength;
+            return elapsed < .8 || (beat >= 1.65 && beat < 5.9) ? 32 : 110;
+        }
+
+        static double WatchPulse(double time, double start, double rise, double stop, double fall)
+        {
+            return Ease((time - start) / rise) * (1 - Ease((time - stop) / fall));
         }
 
         void PaintWatchPose(DrawingContext dc, double characterScale, double elapsed, double turnAge, double opacity)
@@ -46,10 +54,13 @@ namespace KeroDesk
             double size = Math.Min(characterScale * 1115, ActualWidth * .98);
             double scale = size / WatchBounds.Width;
             double turnWidth = .43 + .57 * Ease((turnAge - .37) / .37);
-            double beat = elapsed % 7.4;
-            double reach = Ease((beat - 1.75) / .55) * (1 - Ease((beat - 2.87) / .62));
-            double chew = Ease((beat - 2.35) / .15) * (1 - Ease((beat - 4.05) / .55));
-            double bob = .56 * Math.Sin(elapsed * 1.9) + chew * .8 * Math.Sin(beat * 21);
+            double beat = elapsed % WatchBeatLength;
+            int variation = (int)(elapsed / WatchBeatLength) % 4;
+            double snackTime = variation == 1 && beat > 3.5 ? beat - 2.0 : beat;
+            double reach = variation == 2 ? 0 : WatchPulse(snackTime, 1.75, .55, 2.87, .62);
+            double chew = variation == 2 ? 0 : WatchPulse(snackTime, 2.35, .15, 4.05, .55);
+            double lean = variation == 2 ? WatchPulse(beat, 2.0, .55, 4.2, .65) : 0;
+            double bob = .56 * Math.Sin(elapsed * 1.9) + chew * .8 * Math.Sin(beat * 21) + 4.5 * lean;
 
             dc.PushOpacity(opacity);
             dc.PushTransform(new TranslateTransform(ActualWidth / 2, ActualHeight - size));
@@ -68,7 +79,7 @@ namespace KeroDesk
                 dc.Pop();
                 dc.PushTransform(new TranslateTransform(-7 * reach, -24 * reach));
                 dc.PushTransform(new RotateTransform(-43 * reach, 700, 709));
-                dc.PushClip(beat < 2.52 ? WatchReach : WatchReachEmpty);
+                dc.PushClip(snackTime < 2.52 ? WatchReach : WatchReachEmpty);
                 dc.DrawImage(artwork, WatchBounds);
                 dc.Pop();
                 dc.Pop();

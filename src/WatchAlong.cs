@@ -110,7 +110,11 @@ namespace KeroDesk
             actor.WatchSustained = false;
             if (actor.Motion == "Watch along")
             {
-                actor.Motion = "Idle";
+                double now = clock.Elapsed.TotalSeconds;
+                actor.WatchReturnAge = Math.Min(.78, Math.Max(0, now - actor.MotionStart));
+                actor.Motion = actor.WatchReturnAge > .34 && overlay.IsVisible && !actor.Still && !dragging
+                    ? "Turn back" : "Idle";
+                actor.MotionStart = now;
                 actor.InvalidateVisual();
             }
         }
